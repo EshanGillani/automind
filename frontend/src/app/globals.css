@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+
+    /* ── Fluid type scale (clamp: min → max across 320px–1440px) ── */
+    --text-2xs: clamp(0.625rem, 0.6rem + 0.13vw, 0.6875rem);
+    --text-xs:  clamp(0.7rem,   0.67rem + 0.17vw, 0.75rem);
+    --text-sm:  clamp(0.8rem,   0.77rem + 0.17vw, 0.875rem);
+    --text-md:  clamp(0.875rem, 0.84rem + 0.2vw,  0.9375rem);
+    --text-base:clamp(0.9rem,   0.87rem + 0.2vw,  1rem);
+    --text-lg:  clamp(1rem,     0.96rem + 0.28vw, 1.125rem);
+    --text-xl:  clamp(1.1rem,   1rem + 0.56vw,    1.25rem);
+    --text-2xl: clamp(1.3rem,   1.1rem + 1vw,     1.5rem);
+    --text-3xl: clamp(1.6rem,   1.3rem + 1.5vw,   1.875rem);
+    --text-4xl: clamp(2rem,     1.6rem + 2vw,     2.5rem);
+
+    /* ── Fluid space scale ── */
+    --space-1: clamp(0.25rem,  0.2rem  + 0.28vw, 0.375rem);
+    --space-2: clamp(0.5rem,   0.44rem + 0.33vw, 0.625rem);
+    --space-3: clamp(0.75rem,  0.65rem + 0.5vw,  1rem);
+    --space-4: clamp(1rem,     0.85rem + 0.72vw, 1.25rem);
+    --space-6: clamp(1.25rem,  1rem + 1.39vw,    1.75rem);
+    --space-8: clamp(1.5rem,   1.2rem + 1.67vw,  2rem);
+  }
+  body {
+    @apply bg-av-bg text-white font-sans antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99,102,241,0.07), transparent),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(139,92,246,0.04), transparent);
+    min-height: 100vh;
+  }
+  *:focus-visible {
+    @apply outline-none ring-2 ring-av-primary/70 ring-offset-2 ring-offset-av-bg;
+  }
+  ::selection {
+    background: rgba(99,102,241,0.35);
+  }
+}
+
+@layer components {
+  /* ─── Cards ─────────────────────────────────────────────────── */
+  .card {
+    @apply bg-av-surface rounded-3xl border border-white/[0.07] p-6;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.04);
+  }
+  .card-hover {
+    @apply card transition-all duration-200
+           hover:border-white/[0.14] hover:-translate-y-0.5;
+    hover-box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  }
+
+  /* ─── Buttons ────────────────────────────────────────────────── */
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2
+           bg-av-primary hover:bg-indigo-400 active:bg-indigo-600
+           text-white font-semibold py-2.5 px-5 rounded-2xl
+           transition-all duration-150
+           disabled:opacity-40 disabled:cursor-not-allowed
+           shadow-[0_2px_12px_rgba(99,102,241,0.35)];
+  }
+  .btn-primary:hover:not(:disabled) {
+    box-shadow: 0 4px 20px rgba(99,102,241,0.5);
+    transform: translateY(-1px);
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-white/[0.07] hover:bg-white/[0.12] border border-white/[0.1]
+           text-white font-semibold py-2.5 px-5 rounded-2xl transition-all duration-150;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2
+           text-white/60 hover:text-white hover:bg-white/[0.06]
+           font-medium py-2 px-3 rounded-xl transition-all duration-150;
+  }
+
+  /* ─── Inputs ─────────────────────────────────────────────────── */
+  .input {
+    @apply w-full bg-white/[0.04] border border-white/[0.1] rounded-2xl px-4 py-3
+           text-white placeholder-white/30
+           focus:border-av-primary/60 focus:bg-white/[0.06]
+           outline-none transition-all duration-150;
+  }
+
+  /* ─── Badges ──────────────────────────────────────────────────── */
+  .domain-badge {
+    @apply text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-widest;
+  }
+  .badge-hw   { @apply bg-av-hw/15   text-av-hw; }
+  .badge-sw   { @apply bg-av-sw/15   text-av-sw; }
+  .badge-eth  { @apply bg-av-eth/15  text-av-eth; }
+  .badge-conn { @apply bg-av-conn/15 text-av-conn; }
+  .badge-hmi  { @apply bg-av-hmi/15  text-av-hmi; }
+  .badge-ops  { @apply bg-av-ops/15  text-av-ops; }
+
+  /* ─── Difficulty pills ───────────────────────────────────────── */
+  .diff-beginner     { @apply text-emerald-400; }
+  .diff-intermediate { @apply text-amber-400; }
+  .diff-advanced     { @apply text-red-400; }
+
+  /* ─── Stat pill ──────────────────────────────────────────────── */
+  .stat-pill {
+    @apply inline-flex items-center gap-1.5 text-sm font-semibold
+           px-3 py-1.5 rounded-xl bg-white/[0.06] border border-white/[0.07];
+  }
+
+  /* ─── Progress bar ───────────────────────────────────────────── */
+  .progress-track {
+    @apply h-2 rounded-full bg-white/[0.08] overflow-hidden;
+  }
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-700 ease-out;
+  }
+
+  /* ─── Prose (lesson content) ─────────────────────────────────── */
+  .prose-av {
+    @apply text-white/80 leading-relaxed;
+  }
+  .prose-av h1, .prose-av h2, .prose-av h3 {
+    @apply text-white font-bold;
+  }
+  .prose-av strong { @apply text-white font-semibold; }
+  .prose-av em     { @apply text-white/70 italic; }
+  .prose-av ul     { @apply space-y-1; }
+  .prose-av li     { @apply text-white/75; }
+
+  /* ─── Section label ──────────────────────────────────────────── */
+  .section-label {
+    @apply text-[11px] font-bold uppercase tracking-[0.15em] text-white/30;
+  }
+}
